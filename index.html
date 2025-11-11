@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🎉 Tug'ilgan kun muborak!</title>
+<style>
+  :root {
+    --bg1:#0b1320;
+    --bg2:#1b2a3a;
+    --gold:#ffcc66;
+    --cream:#fff7e6;
+    --flame1:#ffb100;
+    --flame2:#ff6600;
+  }
+  body {
+    margin:0; padding:0;
+    height:100vh;
+    background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    font-family: "Poppins", sans-serif;
+    color:#fff;
+  }
+  h1 {
+    font-size:3em;
+    text-align:center;
+    color:var(--gold);
+    animation: float 3s ease-in-out infinite;
+    text-shadow:0 0 10px #ffb100, 0 0 20px #ff6600;
+  }
+  @keyframes float {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+  .cake {
+    position:relative;
+    width:180px;
+    height:120px;
+    background: var(--cream);
+    border-radius:10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  }
+  .cake::before {
+    content:"";
+    position:absolute;
+    bottom:-20px;
+    left:0;
+    width:100%;
+    height:20px;
+    background:#d19a66;
+    border-radius:0 0 10px 10px;
+  }
+  .candle {
+    position:absolute;
+    top:-50px;
+    left:calc(50% - 7px);
+    width:14px;
+    height:50px;
+    background:#ffb3b3;
+    border-radius:6px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+  }
+  .flame {
+    position:absolute;
+    top:-20px;
+    left:calc(50% - 6px);
+    width:12px;
+    height:20px;
+    background: radial-gradient(circle at 50% 20%, var(--flame1), var(--flame2));
+    border-radius:50% 50% 45% 45%;
+    animation: flicker 0.15s infinite;
+    box-shadow:0 0 20px 5px #ffb100aa;
+  }
+  @keyframes flicker {
+    0%,100%{transform:scaleY(1); opacity:1;}
+    50%{transform:scaleY(0.9); opacity:0.8;}
+  }
+  .stars span {
+    position:absolute;
+    width:4px; height:4px;
+    background:#fff;
+    border-radius:50%;
+    top:0; left:0;
+    animation: twinkle 4s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:0;}
+    50%{opacity:1;}
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <h1>🎂 Tug‘ilgan kun muborak! 🎉</h1>
+  <div class="cake">
+    <div class="candle"></div>
+    <div class="flame"></div>
+  </div>
+
+<script>
+// Yulduzchalar yaratamiz
+const stars = document.querySelector('.stars');
+for(let i=0;i<60;i++){
+  const s=document.createElement('span');
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDuration=(2+Math.random()*4)+'s';
+  stars.appendChild(s);
+}
+</script>
+</body>
+</html>
